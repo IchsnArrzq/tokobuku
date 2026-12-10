@@ -1,0 +1,259 @@
+/* ===== Token warna ===== */
+:root {
+  --ink: #1c2824;
+  --forest: #1f3d36;
+  --forest-dark: #162c27;
+  --paper: #f4f5f1;
+  --line: #dfe2db;
+  --brass: #b5832a;
+  --oxblood: #8a3340;
+  --muted: #667069;
+
+  /* Menimpa warna bawaan Bootstrap */
+  --bs-primary: #1f3d36;
+  --bs-primary-rgb: 31, 61, 54;
+  --bs-warning: #b5832a;
+  --bs-warning-rgb: 181, 131, 42;
+  --bs-danger: #8a3340;
+  --bs-danger-rgb: 138, 51, 64;
+  --bs-body-bg: #f4f5f1;
+  --bs-body-color: #1c2824;
+  --bs-border-color: #dfe2db;
+  --bs-link-color: #1f3d36;
+  --bs-link-hover-color: #162c27;
+  --bs-body-font-family: "Public Sans", system-ui, sans-serif;
+}
+
+body {
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; /* angka Rupiah rata */
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ===== Huruf judul ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+.card-title,
+.navbar-brand {
+  font-family: "Literata", Georgia, serif;
+  letter-spacing: -0.01em;
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ===== Navbar atas ===== */
+.navbar {
+  box-shadow: none;
+  border-bottom: 3px solid var(--brass);
+}
+.navbar-brand {
+  font-weight: 700;
+}
+
+/* ===== Sidebar ===== */
+.sidebar,
+#sidebar,
+aside {
+  background: #fbfbf8;
+  border-right: 1px solid var(--line);
+}
+.sidebar .nav-link,
+#sidebar .nav-link,
+aside .nav-link {
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 0.55rem 0.85rem;
+  font-weight: 500;
+}
+.sidebar .nav-link:hover,
+#sidebar .nav-link:hover,
+aside .nav-link:hover {
+  background: #eceee8;
+}
+.sidebar .nav-link.active,
+#sidebar .nav-link.active,
+aside .nav-link.active {
+  background: var(--forest);
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--brass);
+}
+.sidebar .text-uppercase,
+#sidebar .text-uppercase,
+aside .text-uppercase,
+.sidebar-heading {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ===== Kartu: garis tipis, tanpa bayangan ===== */
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: none !important;
+}
+.card-header,
+.card-footer {
+  background: transparent;
+  border-color: var(--line);
+}
+
+/* ===== Tombol ===== */
+.btn {
+  border-radius: 6px;
+  font-weight: 600;
+}
+.btn-primary {
+  --bs-btn-bg: var(--forest);
+  --bs-btn-border-color: var(--forest);
+  --bs-btn-hover-bg: var(--forest-dark);
+  --bs-btn-hover-border-color: var(--forest-dark);
+  --bs-btn-active-bg: var(--forest-dark);
+  --bs-btn-active-border-color: var(--forest-dark);
+  --bs-btn-disabled-bg: var(--forest);
+  --bs-btn-disabled-border-color: var(--forest);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--forest);
+  --bs-btn-border-color: var(--forest);
+  --bs-btn-hover-bg: var(--forest);
+  --bs-btn-hover-border-color: var(--forest);
+  --bs-btn-active-bg: var(--forest-dark);
+  --bs-btn-active-border-color: var(--forest-dark);
+}
+
+/* ===== Tabel ===== */
+.table {
+  --bs-table-bg: transparent;
+  margin-bottom: 0;
+}
+.table thead th {
+  background: #eceee8;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+.table td,
+.table th {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+}
+.table-hover > tbody > tr:hover > * {
+  --bs-table-hover-bg: #f0f2ec;
+}
+
+/* ===== Form ===== */
+.form-control,
+.form-select {
+  border-radius: 6px;
+  border-color: #cdd2c9;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 0.2rem rgba(31, 61, 54, 0.18);
+}
+
+/* ===== Aksesibilitas ===== */
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+.app-navbar {
+  background: var(--forest) !important;
+  border-bottom: 3px solid var(--brass);
+  box-shadow: none !important;
+  min-height: 60px;
+}
+.app-navbar .navbar-brand-text {
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.app-navbar .bi-book-half {
+  color: var(--brass);
+  font-size: 1.3rem;
+}
+.app-navbar .app-role-badge {
+  background: var(--paper) !important;
+  color: var(--forest) !important;
+  font-weight: 600;
+  border-radius: 4px;
+}
+.app-navbar .btn-outline-light {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* ===== Latar halaman login ===== */
+.login-page {
+  background: transparent !important;
+}
+.login-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("../img/login-bg.jpg") center / cover no-repeat;
+  filter: blur(6px);
+  transform: scale(1.1);
+}
+.login-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(22, 44, 39, 0.55);
+}
+
+/* Kartu login: terangkat dari latar foto */
+.login-shell {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Panel form: putih agak transparan (efek kaca buram) */
+.login-shell .col-lg-7.bg-white {
+  background: rgba(255, 255, 255, 0.9) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* ===== Kredit foto latar ===== */
+.photo-credit {
+  position: fixed;
+  right: 1rem;
+  bottom: 0.6rem;
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+.photo-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+.photo-credit a:hover {
+  color: #fff;
+}

@@ -1,0 +1,4 @@
+# Script yang dijalankan di Linux (VPS / container) harus LF; core.autocrlf di
+# Windows mengubahnya jadi CRLF dan "/bin/sh\r" gagal dijalankan.
+*.sh text eol=lf
+docker/** text eol=lf

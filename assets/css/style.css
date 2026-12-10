@@ -1,0 +1,146 @@
+.app-navbar {
+    background-color: var(--forest);
+}
+
+.app-role-badge {
+    background-color: var(--brass);
+    color: #fff;
+    font-weight: 600;
+}
+
+.app-offcanvas {
+    background-color: #fbfbf8;
+}
+
+.app-mobile-user {
+    background-color: var(--paper);
+    border-color: var(--line) !important;
+}
+
+.sidebar {
+    min-height: calc(100vh - 59px);
+}
+
+.min-vh-main {
+    min-height: calc(100vh - 59px);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-family: "Literata", Georgia, serif;
+    font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+}
+
+.stat-note {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.stock-status-bar {
+    background-color: #fbfbf8;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+    color: var(--ink);
+}
+
+.stock-status-bar--warn {
+    border-left: 3px solid var(--brass);
+}
+
+.login-shell {
+    max-width: 860px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.login-brand-panel {
+    background-color: var(--forest);
+    color: #fff;
+    border-right: 3px solid var(--brass);
+}
+
+.login-brand-panel h1 {
+    color: #fff;
+    font-size: 1.85rem;
+    line-height: 1.25;
+}
+
+.login-brand-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.receipt-card {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.pos-catalog-scroll {
+    max-height: 540px;
+    overflow-y: auto;
+}
+
+.pos-cart-table {
+    min-width: 500px;
+}
+
+@media (max-width: 991.98px) {
+    .login-brand-panel {
+        border-right: none;
+        border-bottom: 3px solid var(--brass);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .navbar-brand-text {
+        max-width: 170px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.95rem;
+    }
+
+    .pos-catalog-scroll {
+        max-height: 340px;
+    }
+}
+
+@media print {
+    body {
+        background: #fff !important;
+    }
+
+    nav.navbar,
+    aside.sidebar,
+    .offcanvas,
+    .alert,
+    .no-print {
+        display: none !important;
+    }
+
+    main {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+    }
+
+    .receipt-card {
+        max-width: 100%;
+        border: 1px solid var(--line) !important;
+    }
+}

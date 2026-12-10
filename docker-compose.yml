@@ -1,0 +1,126 @@
+# =============================================================================
+# PRODUCTION — https://sudutbaca.my.id  (Sudut Baca, sistem informasi toko buku)
+#
+#   internet -> reverse-proxy-nginx (server-infra, SSL) -> web (nginx) -> app (php-fpm) -> db (MariaDB)
+#
+# Reverse proxy dan sertifikat Let's Encrypt milik repo server-infra; web
+# dijangkau lewat network eksternal `app-network`. Database MariaDB ada di
+# project ini sendiri (aplikasi hanya mendukung MySQL; postgres-main di
+# server-infra tidak bisa dipakai) dan hanya ada di network privat
+# tokobuku-internal. Tidak ada port host yang dibuka.
+#
+# Pemasangan pertama: server-infra/scripts/14-tokobuku.sh. Update: bash deploy.sh
+# (DEPLOY.md).
+# =============================================================================
+name: tokobuku-prod
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: prod
+    image: tokobuku-app:prod
+    container_name: tokobuku-prod
+    restart: unless-stopped
+    # Hanya variabel yang dipakai PHP. Bukan env_file: .env juga memuat
+    # password root MariaDB, yang tidak boleh terbaca aplikasi.
+    environment:
+      APP_URL: ${APP_URL:?isi APP_URL di .env}
+      DB_HOST: tokobuku-db
+      DB_DATABASE: ${DB_DATABASE:-tokobuku}
+      DB_USERNAME: ${DB_USERNAME:-tokobuku}
+      DB_PASSWORD: ${DB_PASSWORD:?isi DB_PASSWORD di .env}
+    volumes:
+      # Log aplikasi dan sesi login. Harus milik UID 82 (www-data image Alpine).
+      - ${TOKOBUKU_STORAGE_DIR:-/opt/data/tokobuku/storage}:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    # Alias tokobuku-php dipakai docker/nginx/default.conf.
+    networks:
+      internal:
+        aliases: [tokobuku-php]
+    logging: *logging
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: web
+    image: tokobuku-web:prod
+    container_name: tokobuku-nginx-prod
+    restart: unless-stopped
+    depends_on:
+      - app
+    # app-network: supaya reverse-proxy-nginx bisa proxy_pass ke tokobuku-nginx-prod.
+    networks: [internal, app-network]
+    logging: *logging
+
+  db:
+    # LTS. Sama keluarga dengan MariaDB XAMPP tempat schema.sql dibuat.
+    image: mariadb:11.4
+    container_name: tokobuku-db-prod
+    restart: unless-stopped
+    # Password di bawah hanya dipakai saat data directory masih kosong
+    # (inisialisasi pertama). Mengubahnya di .env setelah itu TIDAK mengubah
+    # password di database — lihat DEPLOY.md.
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?isi DB_ROOT_PASSWORD di .env}
+      MARIADB_DATABASE: ${DB_DATABASE:-tokobuku}
+      MARIADB_USER: ${DB_USERNAME:-tokobuku}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?isi DB_PASSWORD di .env}
+      TZ: Asia/Jakarta
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_general_ci"]
+    volumes:
+      - ${TOKOBUKU_MYSQL_DIR:-/opt/data/tokobuku/mysql}:/var/lib/mysql
+      # Diimpor sekali, hanya saat data directory masih kosong: skema + role &
+      # permission, lalu data contoh (kategori, penulis, penerbit, buku,
+      # pelanggan). Tidak ada akun user — dibuat oleh docker/php/buat-admin.php.
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks:
+      internal:
+        aliases: [tokobuku-db]
+    logging: *logging
+
+  backup:
+    image: mariadb:11.4
+    container_name: tokobuku-db-backup-prod
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: tokobuku-db
+      DB_DATABASE: ${DB_DATABASE:-tokobuku}
+      DB_USERNAME: ${DB_USERNAME:-tokobuku}
+      DB_PASSWORD: ${DB_PASSWORD:?isi DB_PASSWORD di .env}
+      BACKUP_AT: ${BACKUP_AT:-02:30}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      TZ: Asia/Jakarta
+    volumes:
+      - ./docker/mariadb/backup.sh:/usr/local/bin/backup.sh:ro
+      - ${TOKOBUKU_BACKUP_DIR:-/opt/data/backups/tokobuku}:/backups
+    entrypoint: ["sh", "/usr/local/bin/backup.sh"]
+    networks: [internal]
+    logging: *logging
+
+networks:
+  internal:
+    name: tokobuku-internal
+  # Jaringan bersama server-infra: reverse-proxy-nginx.
+  app-network:
+    external: true

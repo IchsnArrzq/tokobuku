@@ -1,0 +1,18 @@
+.git
+.env
+.env.*
+.claude
+
+# Konfigurasi komputer development (berisi password DB lokal). Image memakai
+# docker/php/config.local.php.
+config/config.local.php
+
+# Dimount ke container db dari host, bukan bagian image.
+database
+storage
+
+deploy.sh
+DEPLOY.md
+*.md
+Thumbs.db
+.DS_Store
